@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanaullah – 2030 Elite Health SEO Consultant Portfolio</title>
+    
+    <!-- Tailwind CSS CDN for utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (Default) and Playfair Display (Headers) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /*
+        * 1. CSS Variable Definitions (Advanced Professional Palette)
+        */
+        :root {
+            --primary-color: #007bff; /* Bright Blue (Professional Trust) */
+            --secondary-color: #28a745; /* Vibrant Green (Health & Success) */
+            --dark-color: #1f2937; /* Very dark background for depth */
+            --light-color: #f8f9fa; /* Soft light background */
+            --white-color: #ffffff;
+            --text-color: #34495e;
+            --header-font: 'Playfair Display', serif;
+            --body-font: 'Inter', sans-serif;
+            --shadow-subtle: 0 4px 18px rgba(0, 0, 0, 0.1);
+            --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.25);
+            
+            /* Glassmorphism Effect Base */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /*
+        * 2. Global Styles & Utility Overrides
+        */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--text-color);
+            background-color: var(--dark-color); /* Dark base for star contrast */
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Main content wrapper to sit above particles */
+        #main-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--header-font);
+            color: var(--dark-color);
+        }
+        
+        /* White headers for dark backgrounds */
+        .dark-section h2, .dark-section h3, .dark-section p {
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            position: relative; 
+            z-index: 10; 
+        }
+        
+        /* Advanced Button Styling */
+        .btn {
+            transition: background 0.4s, transform 0.3s, box-shadow 0.4s;
+            box-shadow: var(--shadow-subtle);
+            border: none;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-4px); /* Deeper lift */
+            box-shadow: var(--shadow-deep);
+        }
+        
+        .btn-whatsapp { 
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); 
+        }
+        .btn-whatsapp:hover { 
+            background: linear-gradient(135deg, #128C7E 0%, #25D366 100%); 
+        }
+
+        /*
+        * 3. Glassmorphism Card Style
+        */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: var(--glass-border);
+            box-shadow: var(--shadow-deep);
+            color: var(--white-color);
+            padding: 24px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Spring effect */
+        }
+        .glass-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /*
+        * 4. Portfolio Proof Items - Card Color Overlays
+        */
+        .proof-item {
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--white-color);
+        }
+        .proof-item h3 { color: var(--white-color); }
+        .proof-item ul li { color: #e2e8f0; } /* Light gray text for lists */
+        
+        /* Specific colors for proof items */
+        .proof-item-1 { background-color: rgba(0, 123, 255, 0.7); } /* Primary Blue */
+        .proof-item-2 { background-color: rgba(40, 167, 69, 0.7); } /* Secondary Green */
+        .proof-item-3 { background-color: rgba(255, 193, 7, 0.8); } /* Accent Yellow */
+
+        .placeholder-image {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            color: white;
+            border-radius: 10px;
+        }
+
+        /*
+        * 5. Falling Particle/Sparkle Effect (Chromatic & Advanced)
+        */
+        .particles-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;
+            pointer-events: none; z-index: 1; 
+        }
+        
+        .particle { 
+            position: absolute; 
+            border-radius: 50%;
+            /* Add pulse/glow animation */
+            animation: fall linear infinite, pulse 2s infinite alternate; 
+            opacity: 0; 
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-10vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; } 
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px 1px var(--particle-color); }
+            100% { box-shadow: 0 0 15px 3px var(--particle-color); }
+        }
+
+        /*
+        * 6. Scroll Animation (Simple opacity/transform for attraction)
+        */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 7. Contact Card Enhancements */
+        .contact-card-v2 {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            background: var(--light-color);
+            border: 3px solid transparent; /* Border for hover effect */
+        }
+
+        .whatsapp-card:hover {
+            border-color: #25D366; 
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.7);
+        }
+
+        .email-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 25px rgba(0, 123, 255, 0.7);
+        }
+
+    </style>
+</head>
+<body class="bg-dark-color">
+
+    <!-- Particle Effect Container -->
+    <div class="particles-container"></div>
+    
+    <!-- Main Content Wrapper -->
+    <div id="main-content">
+        <!-- Header and Navigation -->
+        <header class="sticky top-0 z-50 shadow-2xl dark-section" style="background: var(--dark-color);">
+            <div class="container flex justify-between items-center py-4">
+                <h1 class="text-xl md:text-2xl font-bold text-white">Sanaullah <span class="text-secondary-color font-light">| Elite Health SEO</span></h1>
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-6">
+                        <li><a href="#home" class="text-white hover:text-secondary-color transition-colors uppercase text-sm font-medium">Home</a></li>
+                        <li><a href="#portfolio" class="text-white hover:text-secondary-color transition-colors uppercase text-sm font-medium">Proof</a></li>
+                        <li><a href="#pricing" class="text-white hover:text-secondary-color transition-colors uppercase text-sm font-medium">Pricing</a></li>
+                        <li><a href="#platforms" class="text-white hover:text-secondary-color transition-colors uppercase text-sm font-medium">Accounts</a></li>
+                        <li><a href="#contact" class="text-white hover:text-secondary-color transition-colors uppercase text-sm font-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-toggle" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full z-[60] transform translate-x-full transition-transform duration-300 ease-in-out" style="background-color: var(--dark-color);">
+            <div class="p-8 text-center relative">
+                <button id="mobile-menu-close" class="text-white text-3xl absolute top-6 right-6 hover:text-secondary-color transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+                <ul class="pt-16 space-y-4">
+                    <li><a href="#home" class="menu-link text-white">Home</a></li>
+                    <li><a href="#portfolio" class="menu-link text-white">Proof</a></li>
+                    <li><a href="#pricing" class="menu-link text-white">Pricing</a></li>
+                    <li><a href="#platforms" class="menu-link text-white">Accounts</a></li>
+                    <li><a href="#contact" class="menu-link text-white border-b-0">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hero Section (Glassmorphism Header) -->
+        <section id="home" class="py-20 md:py-40 flex items-center min-h-[85vh] relative overflow-hidden dark-section">
+            <div class="container text-center glass-card p-6 md:p-12 max-w-5xl mx-auto scroll-animate">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold mb-4 text-white">The 2030 Blueprint for Health Authority Online.</h1>
+                <p class="text-lg md:text-xl mb-10 text-gray-200 max-w-4xl mx-auto">Certified SEO Strategist Specializing in **High-Authority Guest Posting** and **E-E-A-T Optimization** for future-proof health and wellness brands.</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#portfolio" class="btn bg-secondary-color text-dark-color px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl">
+                        View Proof & Case Studies
+                    </a>
+                    <a href="#pricing" class="btn bg-primary-color text-white px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl">
+                        View Elite Packages
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio/Proof Section (Advanced Theming) -->
+        <section id="portfolio" class="py-20 bg-light-color text-center">
+            <div class="container scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="color: var(--primary-color);">Tangible Proof: Strategies That Deliver Authority</h2>
+                <p class="text-lg mb-12 text-gray-600 max-w-5xl mx-auto">Every project begins and ends with measurable results. Here is the *exact* action taken to build E-E-A-T (Experience, Expertise, Authoritativeness, and Trust) for our clients.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+                    <!-- Proof Item 1: E-E-A-T Analysis & Trust Building -->
+                    <div class="proof-item proof-item-1 p-6 rounded-xl scroll-animate" style="transition-delay: 0.1s;">
+                        <div>
+                            <div class="placeholder-image pdf-icon text-5xl flex items-center justify-center p-6" aria-label="Analysis Icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mt-4 mb-3">Comprehensive E-E-A-T Gap Analysis</h3>
+                            <ul class="text-sm mt-3 text-left space-y-2">
+                                <li><i class="fas fa-hammer mr-2"></i> **Action Taken:** Pinpointed critical gaps in public authority signals.</li>
+                                <li><i class="fas fa-user-check mr-2"></i> **Implementation:** Structured data (Author Schema) & **one high-trust media mention**.</li>
+                                <li><i class="fas fa-chart-line mr-2"></i> **Result:** **15% improvement in Keyword ranking** for YMYL terms within 90 days.</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn bg-white text-primary-color w-full mt-6 py-2 rounded-full font-medium shadow-md">
+                            Discuss E-E-A-T Implementation
+                        </a>
+                    </div>
+
+                    <!-- Proof Item 2: Case Study: Traffic Recovery & Growth -->
+                    <div class="proof-item proof-item-2 p-6 rounded-xl scroll-animate" style="transition-delay: 0.2s;">
+                        <div>
+                            <div class="placeholder-image traffic-icon text-5xl flex items-center justify-center p-6" aria-label="Traffic Growth Icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mt-4 mb-3">Case Study: Core Update Recovery & 1.38M Impressions</h3>
+                            <ul class="text-sm mt-3 text-left space-y-2">
+                                <li><i class="fas fa-sitemap mr-2"></i> **Action Taken:** Executed a massive content refresh, topical authority focus.</li>
+                                <li><i class="fas fa-unlink mr-2"></i> **Implementation:** Merged thin pages and corrected internal linking structures.</li>
+                                <li><i class="fas fa-hand-holding-usd mr-2"></i> **Result:** Stabilizing at a **1.38 Million monthly impression peak**, proving successful algorithmic alignment.</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn bg-white text-secondary-color w-full mt-6 py-2 rounded-full font-medium shadow-md">
+                            Analyze Traffic Results
+                        </a>
+                    </div>
+
+                    <!-- Proof Item 3: Full-Stack Strategy Blueprint -->
+                    <div class="proof-item proof-item-3 p-6 rounded-xl scroll-animate" style="transition-delay: 0.3s;">
+                        <div>
+                            <div class="placeholder-image blueprint-icon text-5xl flex items-center justify-center p-6" aria-label="Strategy Icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mt-4 mb-3">3-Pillar HealthTech SEO Strategy Blueprint</h3>
+                            <ul class="text-sm mt-3 text-left space-y-2">
+                                <li><i class="fas fa-cogs mr-2"></i> **Pillar 1:** Technical Trust & Core Web Vitals Optimization.</li>
+                                <li><i class="fas fa-cubes mr-2"></i> **Pillar 2:** Deep, Expert-Reviewed Topical Cluster Development.</li>
+                                <li><i class="fas fa-link mr-2"></i> **Pillar 3:** High DA, medically relevant Guest Posts/Digital PR.</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn bg-white text-yellow-600 w-full mt-6 py-2 rounded-full font-medium shadow-md">
+                            Request Strategy Overview
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing/Order Table Section (Glassmorphism Cards) -->
+        <section id="pricing" class="py-20 text-center dark-section" style="background: var(--dark-color);">
+            <div class="container scroll-animate">
+                <h2 class="text-4xl font-bold mb-2 text-white">ELITE GUEST POSTING PACKAGES</h2>
+                <p class="text-lg mb-12 text-gray-400">HIGH AUTHORITY SITES | REAL SEO RESULTS</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-center items-stretch mt-10">
+                    
+                    <!-- Card 1: BASIC -->
+                    <div class="glass-card text-center scroll-animate" style="transition-delay: 0.4s;">
+                        <h4 class="text-xl font-bold mb-2 text-gray-200">BASIC</h4>
+                        <div class="text-4xl font-extrabold mb-4 text-green-400">$307.78</div>
+                        <ul class="text-sm space-y-2 mb-6 text-left mx-auto max-w-[200px]">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> 5 Guest Posts</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> DA 50+ Guaranteed</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Traffic 2.8k+</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Indexed Guarantee</li>
+                        </ul>
+                        <a href="https://wa.me/3107277024?text=Hello%20Sanaullah,%20I%20want%20to%20buy%20the%20Basic%20Guest%20Posting%20Package%20($307.78)." class="btn bg-primary-color text-white w-full py-3 rounded-full font-bold" target="_blank">BUY NOW</a>
+                    </div>
+
+                    <!-- Card 2: STANDARD -->
+                    <div class="glass-card text-center scroll-animate" style="transition-delay: 0.5s;">
+                        <h4 class="text-xl font-bold mb-2 text-gray-200">STANDARD</h4>
+                        <div class="text-4xl font-extrabold mb-4 text-yellow-400">$433.78</div>
+                        <ul class="text-sm space-y-2 mb-6 text-left mx-auto max-w-[200px]">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> 10 Guest Posts</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> DA 50+ Guaranteed</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Traffic 5.8k+</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Article Free Bonus</li>
+                        </ul>
+                        <a href="https://wa.me/3107277024?text=Hello%20Sanaullah,%20I%20want%20to%20buy%20the%20Standard%20Guest%20Posting%20Package%20($433.78)." class="btn bg-secondary-color text-white w-full py-3 rounded-full font-bold" target="_blank">BUY NOW</a>
+                    </div>
+
+                    <!-- Card 3: PREMIUM -->
+                    <div class="glass-card text-center scroll-animate" style="transition-delay: 0.6s;">
+                        <h4 class="text-xl font-bold mb-2 text-gray-200">PREMIUM</h4>
+                        <div class="text-4xl font-extrabold mb-4 text-red-400">$685.78</div>
+                        <ul class="text-sm space-y-2 mb-6 text-left mx-auto max-w-[200px]">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> 20 Guest Posts</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> DA 60+ Guaranteed</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Traffic 5.6k+</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Antuge Free Bonus</li>
+                        </ul>
+                        <a href="https://wa.me/3107277024?text=Hello%20Sanaullah,%20I%20want%20to%20buy%20the%20Premium%20Guest%20Posting%20Package%20($685.78)." class="btn bg-primary-color text-white w-full py-3 rounded-full font-bold" target="_blank">BUY NOW</a>
+                    </div>
+
+                    <!-- Card 4: ELITE (Highlighted) -->
+                    <div class="glass-card text-center border-4 border-yellow-400 scroll-animate" style="transition-delay: 0.7s;">
+                        <h4 class="text-2xl font-bold mb-2 text-yellow-400">ELITE CHOICE</h4>
+                        <div class="text-5xl font-extrabold mb-4 text-yellow-400">$2,161.78</div>
+                        <ul class="text-sm space-y-2 mb-6 text-left mx-auto max-w-[200px]">
+                            <li><i class="fas fa-crown text-yellow-400 mr-2"></i> 30 Guest Posts</li>
+                            <li><i class="fas fa-crown text-yellow-400 mr-2"></i> DA 70+ Guaranteed</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Monthly Reporting</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Full SEO Audit</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Article + Keyword Bonus</li>
+                        </ul>
+                        <a href="https://wa.me/3107277024?text=Hello%20Sanaullah,%20I%20want%20to%20buy%20the%20Elite%20Guest%20Posting%20Package%20($2,161.78)." class="btn bg-yellow-400 text-dark-color w-full py-3 rounded-full font-bold shadow-2xl hover:bg-yellow-300" target="_blank">ORDER ELITE NOW</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- External Platforms/Accounts Section (Sleek Dark Theme) -->
+        <section id="platforms" class="py-20 text-center dark-section" style="background: var(--dark-color); border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="container scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3 text-white">Find My Services on Leading Platforms</h2>
+                <p class="text-lg mb-12 text-gray-400 max-w-3xl mx-auto">Access my verified profiles and dedicated projects directly on the world's top freelancing and social networks.</p>
+
+                <div class="flex justify-center flex-wrap gap-4">
+                    <!-- Advanced Platform Link Styling -->
+                    <a href="https://www.upwork.com/services/product/marketing-high-authority-guest-posts-on-da-50-websites-1903991003465877425?ref=project_share&tier=0" class="platform-link glass-card p-4 flex items-center font-bold text-sm transform transition-all hover:translate-y-[-5px] shadow-lg" target="_blank">
+                        <i class="fas fa-briefcase text-2xl mr-3" style="color: var(--primary-color);"></i> Upwork Projects
+                    </a>
+                    <a href="https://www.upwork.com/freelancers/~01e27207c39adf0230?mp_source=share" class="platform-link glass-card p-4 flex items-center font-bold text-sm transform transition-all hover:translate-y-[-5px] shadow-lg" target="_blank">
+                        <i class="fas fa-user-circle text-2xl mr-3" style="color: var(--primary-color);"></i> Upwork Profile
+                    </a>
+                    <a href="https://www.peopleperhour.com/freelancer/sanaullah-s_e_o-guest-posting-and-s-e-o-expert-zyyxqaaz" class="platform-link glass-card p-4 flex items-center font-bold text-sm transform transition-all hover:translate-y-[-5px] shadow-lg" target="_blank">
+                        <i class="fas fa-hourglass-half text-2xl mr-3" style="color: var(--primary-color);"></i> Peopleperhour
+                    </a>
+                    <a href="https://www.linkedin.com/in/sanaullah-s-e-o-a11b50326?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="platform-link glass-card p-4 flex items-center font-bold text-sm transform transition-all hover:translate-y-[-5px] shadow-lg" target="_blank">
+                        <i class="fab fa-linkedin text-2xl mr-3" style="color: #0a66c2;"></i> LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/sana.ullahseo?igsh=MXd5nI4bzNrend4OA==" class="platform-link glass-card p-4 flex items-center font-bold text-sm transform transition-all hover:translate-y-[-5px] shadow-lg" target="_blank">
+                        <i class="fab fa-instagram text-2xl mr-3" style="color: #E1306C;"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Insight Section (Clean Design) -->
+        <section id="insights" class="py-16" style="background: var(--primary-color);">
+            <div class="container text-center scroll-animate">
+                <h2 class="text-3xl font-bold mb-6 text-white">Future-Proof Health SEO Insight</h2>
+                <div class="insight-content bg-white p-6 md:p-8 rounded-xl shadow-2xl max-w-4xl mx-auto">
+                    <p class="text-xl italic text-dark-color font-serif">"The next decade demands **Verifiable Expertise**. For YMYL, trust will be programmatically validated. Your strategy must prove *who* the author is, *why* they are an expert, and *where else* their authority is cited."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Enhanced Professional Cards) -->
+        <section id="contact" class="py-20 bg-light-color text-center">
+            <div class="container scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="color: var(--dark-color);">Still Have Questions? Connect Directly.</h2>
+                <p class="text-lg mb-10 text-gray-600">I'm available on WhatsApp and Email to discuss your project in detail.</p>
+                
+                <!-- Enhanced Contact Cards -->
+                <div class="flex flex-col md:flex-row justify-center space-y-6 md:space-y-0 md:space-x-8 mb-10">
+                    
+                    <!-- Card 1: WhatsApp Contact -->
+                    <div class="contact-card-v2 whatsapp-card p-8 rounded-2xl w-full md:w-1/3 text-center shadow-2xl">
+                        <i class="fab fa-whatsapp text-6xl text-green-500 mb-4 block"></i>
+                        <h3 class="text-2xl font-bold text-dark-color mb-1">Instant Chat Support</h3>
+                        <p class="text-gray-500 text-lg font-medium mb-4">+3107277024</p>
+                        <a href="https://wa.me/3107277024" class="btn btn-whatsapp text-white px-8 py-3 mt-4 rounded-full font-bold block" target="_blank">
+                            <i class="fas fa-comment-dots mr-2"></i> Chat Now
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Email Contact -->
+                    <div class="contact-card-v2 email-card p-8 rounded-2xl w-full md:w-1/3 text-center shadow-2xl">
+                        <i class="fas fa-envelope-open-text text-6xl text-primary-color mb-4 block"></i>
+                        <h3 class="text-2xl font-bold text-dark-color mb-1">Professional Inquiry</h3>
+                        <p class="text-gray-500 text-lg font-medium mb-4">seosolutionshub1@gmail.com</p>
+                        <a href="mailto:seosolutionshub1@gmail.com" class="btn bg-primary-color text-white px-8 py-3 mt-4 rounded-full font-bold" target="_blank">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Email
+                        </a>
+                    </div>
+
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark-color text-white">
+            <div class="container text-center py-6 border-t border-gray-700">
+                <p class="text-sm text-gray-400">&copy; 2030 Sanaullah - Elite Health SEO Consultant. All rights reserved.</p>
+            </div>
+        </footer>
+    </div> <!-- End Main Content Wrapper -->
+
+    <!-- Advanced Particle Effect and Scroll Observer Script -->
+    <script>
+        // --- Particle Effect Logic (Chromatic & Advanced) ---
+        const particlesContainer = document.querySelector('.particles-container');
+        const particleCount = 50; // Increased particle count
+        const colors = [
+            '#FF6347', // Red
+            '#FFD700', // Gold
+            '#40E0D0', // Turquoise
+            '#DA70D6', // Orchid
+            '#7FFF00'  // Chartreuse Green
+        ];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            // Random size variation (50% larger than before)
+            const size = Math.random() * 3 + 3; // 3px to 6px
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            // Position particle randomly across viewport width
+            particle.style.left = `${Math.random() * 100}vw`;
+
+            // Random duration for animation (8s to 16s)
+            const duration = Math.random() * 8 + 8; 
+            particle.style.animationDuration = `${duration}s`;
+
+            // Random delay to stagger the start of particles
+            const delay = Math.random() * 16; // Longer delay range
+            particle.style.animationDelay = `${delay}s`; 
+            
+            // Random Chromatic Color
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.backgroundColor = color;
+            particle.style.setProperty('--particle-color', color);
+            
+            particlesContainer.appendChild(particle);
+
+            particle.addEventListener('animationiteration', () => {
+                // When one cycle ends, randomize properties for the next iteration
+                const newSize = Math.random() * 3 + 3;
+                particle.style.width = `${newSize}px`;
+                particle.style.height = `${newSize}px`;
+                particle.style.left = `${Math.random() * 100}vw`;
+                const newColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = newColor;
+                particle.style.setProperty('--particle-color', newColor);
+            });
+        }
+
+        function initParticles() {
+            particlesContainer.innerHTML = '';
+            for (let i = 0; i < particleCount; i++) {
+                createParticle();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initParticles);
+        window.addEventListener('resize', initParticles); // Handle resize
+
+        // --- Mobile Menu Logic ---
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto'; 
+        }
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        menuToggle.addEventListener('click', openMobileMenu);
+        menuClose.addEventListener('click', closeMobileMenu);
+        menuLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // --- Scroll Animation Logic (Intersection Observer) ---
+        const elementsToAnimate = document.querySelectorAll('.scroll-animate');
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Stop observing once animated
+                }
+            });
+        }, {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the element is visible
+        });
+
+        elementsToAnimate.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
